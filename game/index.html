@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saltmere Isles — an open world in a browser tab</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="view" width="1280" height="720"></canvas>
+
+  <!-- compass strip across the top -->
+  <div id="compass" aria-hidden="true">
+    <div id="compass-tape"></div>
+    <div id="compass-needle"></div>
+  </div>
+
+  <!-- quest tracker, top left -->
+  <section id="quest" aria-label="Current quest">
+    <p id="quest-kicker">MAIN QUEST</p>
+    <h1 id="quest-title">Light the Saltmere Beacon</h1>
+    <p id="quest-text">Recover the five tide crystals scattered across the
+      isle, then wake the beacon before the storm makes landfall.</p>
+    <p id="quest-step">Speak with Fisher Bram at the harbour.</p>
+    <div id="quest-meta">
+      <span id="crystal-count" title="Tide crystals recovered">◆ 0 / 5</span>
+      <span id="place-count" title="Places discovered">⚑ 1 / 5 places</span>
+      <span id="clock" title="Time of day">☀ Morning</span>
+    </div>
+  </section>
+
+  <!-- minimap, top right: island, route, landmarks, player -->
+  <figure id="minimap-wrap">
+    <canvas id="minimap" width="212" height="212"></canvas>
+    <figcaption>SALTMERE ISLE · <span id="minimap-hint">M for map</span></figcaption>
+  </figure>
+
+  <!-- storm countdown -->
+  <div id="storm" aria-label="Storm countdown">
+    <span id="storm-label">⛈ Storm landfall</span>
+    <div id="storm-bar"><div id="storm-fill"></div></div>
+    <span id="storm-time">8:00</span>
+  </div>
+
+  <!-- vitals, bottom left -->
+  <section id="vitals" aria-label="Health and stamina">
+    <p id="hero-name">Wren, tide-runner</p>
+    <div class="bar" id="health-bar"><div id="health-fill"></div><span id="health-text">100</span></div>
+    <div class="bar slim" id="stamina-bar"><div id="stamina-fill"></div></div>
+    <p id="controls-hint">WASD walk · mouse drag look · Shift sprint ·
+      Space jump · E talk / use · F swing lantern · M map · P pause</p>
+  </section>
+
+  <!-- interaction prompt + dialogue -->
+  <p id="prompt" hidden></p>
+  <section id="dialogue" hidden aria-label="Conversation">
+    <h2 id="dialogue-name">Fisher Bram</h2>
+    <p id="dialogue-text"></p>
+    <p id="dialogue-next">E — continue</p>
+  </section>
+
+  <!-- discovery / event toast -->
+  <div id="toast" hidden>
+    <p id="toast-kicker">PLACE DISCOVERED</p>
+    <p id="toast-title">Saltmere Harbour</p>
+    <p id="toast-text"></p>
+  </div>
+
+  <!-- full-screen map -->
+  <section id="map-screen" hidden aria-label="Map of Saltmere Isle">
+    <canvas id="bigmap" width="860" height="620"></canvas>
+    <p id="map-caption">The gold route links every landmark. Crystals ◆
+      glow where the tide left them. Press M or Esc to close.</p>
+  </section>
+
+  <!-- title / pause / ending overlays -->
+  <section id="overlay">
+    <div id="overlay-card">
+      <p id="overlay-kicker">AN OPEN WORLD IN ONE TAB</p>
+      <h1 id="overlay-title">Saltmere Isles</h1>
+      <p id="overlay-text">A storm is coming for the little isle of
+        Saltmere, and its beacon has gone dark. Cross the island on foot —
+        harbour, market village, windmill farm, sunken temple and the
+        lighthouse hill — recover the five tide crystals, talk to the
+        islanders, brave the storm-wisps, and light the beacon before
+        landfall.</p>
+      <ul id="overlay-features">
+        <li>🗺 Five discoverable landmarks, one gold route</li>
+        <li>🧑 Four islanders with something to say</li>
+        <li>🌦 Day, night and passing rain squalls</li>
+        <li>◆ Five crystals, one beacon, eight minutes</li>
+      </ul>
+      <button id="overlay-button" type="button">Set foot on the isle</button>
+      <p id="overlay-controls">WASD walk · drag mouse to look · Shift sprint ·
+        Space jump · E talk · F swing · M map</p>
+    </div>
+  </section>
+
+  <p id="test-result" hidden></p>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
